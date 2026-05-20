@@ -227,10 +227,8 @@ function makeSlide(content) {
   el.className = 'slide';
   if (/\.(mov|mp4|webm)$/i.test(content)) {
     el.innerHTML = `<video src="${content}" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`;
-  } else if (content.startsWith('http')) {
-    el.innerHTML = `<img src="${content}" alt="">`;
   } else {
-    el.innerHTML = `<div class="slide-ph">${content}</div>`;
+    el.innerHTML = `<img src="${content}" alt="">`;
   }
   return el;
 }
@@ -314,6 +312,17 @@ document.getElementById('detailNav').innerHTML = `
   ${prev ? `<div class="detail-nav-item prev" onclick="location.href='rasa_campaign_detail.html?id=${prev.id}'"><div class="detail-nav-dir">← Prev</div><div class="detail-nav-title">${prev.client}</div><div class="detail-nav-cat">${prev.catLabel}</div></div>` : `<div class="detail-nav-item prev" style="opacity:.3;cursor:default"><div class="detail-nav-dir">← Prev</div><div class="detail-nav-title">첫 번째 캠페인</div></div>`}
   ${next ? `<div class="detail-nav-item next" onclick="location.href='rasa_campaign_detail.html?id=${next.id}'"><div class="detail-nav-dir">Next →</div><div class="detail-nav-title">${next.client}</div><div class="detail-nav-cat">${next.catLabel}</div></div>` : `<div class="detail-nav-item next" style="opacity:.3;cursor:default;text-align:right"><div class="detail-nav-dir">Next →</div><div class="detail-nav-title">마지막 캠페인</div></div>`}
 `;
+</script>
+<!-- Naver 전환추적 -->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+if (!wcs_add) var wcs_add={};
+wcs_add["wa"] = "s_dcddeb9ebb9";
+if (!_nasa) var _nasa={};
+if(window.wcs){
+wcs.inflow();
+wcs_do();
+}
 </script>
 </body>
 </html>
